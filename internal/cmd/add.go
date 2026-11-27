@@ -122,10 +122,17 @@ func runAdd(cmd *cobra.Command, args []string) error {
 			expiresDuration = d
 		}
 
-		// --cow defaults to worktree.cow; an explicit --cow or --cow=false wins.
+		// --cow defaults to worktree.cow (true unless configured otherwise); an
+		// explicit --cow or --cow=false wins. When CoW comes from the default
+		// rather than the command line, fall back to a normal checkout (with a
+		// warning) so plain `gwq add` keeps working where reflinks are unavailable.
 		useCow := addCow
+		cowFallback := addCowFallback
 		if !cmd.Flags().Changed("cow") {
 			useCow = ctx.Config.Worktree.Cow
+			if useCow {
+				cowFallback = true
+			}
 		}
 
 		if addCowFallback && !useCow {
@@ -137,7 +144,7 @@ func runAdd(cmd *cobra.Command, args []string) error {
 		var worktreePath string
 		var err error
 		if useCow {
-			worktreePath, err = ctx.WorktreeManager.AddCow(branch, path, addBranch, git.CowOptions{Fallback: addCowFallback, Verify: addCowVerify})
+			worktreePath, err = ctx.WorktreeManager.AddCow(branch, path, addBranch, git.CowOptions{Fallback: cowFallback, Verify: addCowVerify})
 		} else {
 			worktreePath, err = ctx.WorktreeManager.Add(branch, path, addBranch)
 		}

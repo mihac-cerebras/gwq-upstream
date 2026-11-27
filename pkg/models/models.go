@@ -56,7 +56,7 @@ type RepositorySetting struct {
 type WorktreeConfig struct {
 	BaseDir   string `mapstructure:"basedir"`    // Base directory for creating worktrees
 	AutoMkdir bool   `mapstructure:"auto_mkdir"` // Automatically create directories
-	Cow       bool   `mapstructure:"cow"`        // Create worktrees with copy-on-write reflinks by default (gwq add --cow)
+	Cow       bool   `mapstructure:"cow"`        // Create worktrees with copy-on-write reflinks (default true; gwq add --cow=false to opt out)
 }
 
 // FinderConfig contains fuzzy finder configuration options.
