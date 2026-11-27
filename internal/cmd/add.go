@@ -122,15 +122,21 @@ func runAdd(cmd *cobra.Command, args []string) error {
 			expiresDuration = d
 		}
 
-		if addCowFallback && !addCow {
+		// --cow defaults to worktree.cow; an explicit --cow or --cow=false wins.
+		useCow := addCow
+		if !cmd.Flags().Changed("cow") {
+			useCow = ctx.Config.Worktree.Cow
+		}
+
+		if addCowFallback && !useCow {
 			return fmt.Errorf("--cow-fallback requires --cow")
 		}
-		if addCowVerify && !addCow {
+		if addCowVerify && !useCow {
 			return fmt.Errorf("--verify requires --cow")
 		}
 		var worktreePath string
 		var err error
-		if addCow {
+		if useCow {
 			worktreePath, err = ctx.WorktreeManager.AddCow(branch, path, addBranch, git.CowOptions{Fallback: addCowFallback, Verify: addCowVerify})
 		} else {
 			worktreePath, err = ctx.WorktreeManager.Add(branch, path, addBranch)

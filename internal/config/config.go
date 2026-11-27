@@ -173,6 +173,7 @@ func Init() error {
 	viper.SetDefault("cd.auto_cd_on_add", false)
 	viper.SetDefault("worktree.basedir", "~/worktrees")
 	viper.SetDefault("worktree.auto_mkdir", true)
+	viper.SetDefault("worktree.cow", false)
 	viper.SetDefault("finder.preview", true)
 	viper.SetDefault("ui.icons", true)
 	viper.SetDefault("ui.tilde_home", true)
